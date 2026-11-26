@@ -1,0 +1,7 @@
+# 箱に入れないもの。特に .env（接続情報）は絶対に入れない
+.env
+.git
+.gitignore
+.dockerignore
+.env.example
+README.md
