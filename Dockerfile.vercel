@@ -26,4 +26,5 @@ RUN sed -ri -e 's!^Listen 80$!Listen ${PORT}!' /etc/apache2/ports.conf \
 
 # アプリを箱に入れる。.env は入れない（.dockerignore に書いてある）。接続情報は Vercel の環境変数で渡す
 COPY db.php /var/www/html/db.php
+COPY lib/ /var/www/html/lib/
 COPY public/ /var/www/html/public/
