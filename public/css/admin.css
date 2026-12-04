@@ -64,6 +64,12 @@
     margin-top: 1rem;
 }
 
+.admin-form .hint {
+    margin: 0.2rem 0 0.3rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
 .admin-form input[type="text"],
 .admin-form input[type="number"],
 .admin-form input[type="date"],

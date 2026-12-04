@@ -214,11 +214,33 @@ function save_technologies(PDO $pdo, int $workId, array $technologies): void
     // （同じ SQL を何度も prepare し直さないため）
     // ============================================================
 
-    // ★ 書き終えたら、次の1行を消す。
-    //   （消すまでは「追加する」を押しても保存されない。技術が0個の作品が入るのを防ぐため）
-    throw new LogicException('save_technologies() がまだ書かれていません（演習⑤）');
+    // ↓ここから（★ 教員用の完成例）
+    $findStmt = $pdo->prepare('SELECT id FROM technologies WHERE lower(name) = lower(:name)');
+    $insertTechStmt = $pdo->prepare('INSERT INTO technologies (name) VALUES (:name) RETURNING id');
+    $linkStmt = $pdo->prepare(
+        'INSERT INTO work_technologies (work_id, technology_id, sort_order)
+         VALUES (:work_id, :technology_id, :sort_order)'
+    );
 
-    // ↓ここから
+    $sortOrder = 1;
+    foreach ($technologies as $name) {
+        // ① 同じ名前の技術を探す
+        $findStmt->execute([':name' => $name]);
+        $technologyId = $findStmt->fetchColumn();
 
+        // ② 無ければ足して、番号をもらう
+        if ($technologyId === false) {
+            $insertTechStmt->execute([':name' => $name]);
+            $technologyId = $insertTechStmt->fetchColumn();
+        }
+
+        // ③ この作品とその技術をつなぐ
+        $linkStmt->execute([
+            ':work_id'       => $workId,
+            ':technology_id' => (int) $technologyId,
+            ':sort_order'    => $sortOrder,
+        ]);
+        $sortOrder++;
+    }
     // ↑ここまで
 }
