@@ -16,6 +16,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../db.php';
+require_once __DIR__ . '/../../lib/admin_auth.php';
+require_admin();
 
 // どの作品を消すか。GET は URL の ?id=、POST はフォームの hidden から受け取る
 $idText = $_SERVER['REQUEST_METHOD'] === 'POST' ? ($_POST['id'] ?? '') : ($_GET['id'] ?? '');
@@ -41,8 +43,9 @@ try {
         // ★ WHERE を書き忘れると、全部の作品が消えます（テキスト 18.4）。
         // ============================================================
 
-        // ↓ここから
-
+        // ↓ここから（★ 教員用の完成例）
+        $stmt = $pdo->prepare('DELETE FROM works WHERE id = :id');
+        $stmt->execute([':id' => $id]);
         // ↑ここまで
 
         // rowCount() … 今の DELETE で消えた行の数。もう消えていた作品なら 0

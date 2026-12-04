@@ -15,6 +15,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../db.php';
+require_once __DIR__ . '/../../lib/admin_auth.php';
+require_admin();
 require_once __DIR__ . '/../../lib/work_form.php';
 
 $values = empty_work_values();
