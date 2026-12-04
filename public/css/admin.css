@@ -1,0 +1,98 @@
+/* 管理画面（public/admin/）だけで使う スタイル
+   css/style.css を先に読み込み、その色の変数（--line, --accent など）を使う。 */
+
+:root {
+    --ok-bg: #e6f4ea;
+    --ok-line: #34a853;
+    --ng-bg: #fdecea;
+    --ng-line: #c5221f;
+}
+
+/* 一覧・削除の確認で使う表 */
+.admin-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}
+
+.admin-table th,
+.admin-table td {
+    border: 1px solid var(--line);
+    padding: 0.5rem 0.7rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.admin-table th {
+    background: var(--bg-soft);
+    white-space: nowrap;
+}
+
+.admin-table a {
+    color: var(--accent);
+}
+
+/* メッセージ */
+.notice,
+.error,
+.danger {
+    padding: 0.6rem 1rem;
+    border-left: 4px solid;
+    border-radius: 4px;
+}
+
+.notice {
+    background: var(--ok-bg);
+    border-color: var(--ok-line);
+}
+
+.error {
+    background: var(--ng-bg);
+    border-color: var(--ng-line);
+}
+
+.danger {
+    background: var(--warn-bg);
+    border-color: var(--warn-line);
+}
+
+/* 追加・編集のフォーム */
+.admin-form label {
+    display: block;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+.admin-form input[type="text"],
+.admin-form input[type="number"],
+.admin-form input[type="date"],
+.admin-form input[type="url"],
+.admin-form select,
+.admin-form textarea {
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font: inherit;
+}
+
+.admin-form textarea {
+    min-height: 6rem;
+}
+
+/* ボタン */
+button {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.danger-button {
+    border-color: var(--ng-line);
+    background: var(--ng-line);
+}
