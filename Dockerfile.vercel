@@ -4,7 +4,7 @@
 #   1. pdo_pgsql を入れる（第11回 演習⑥で「箱の中に無い」と確かめたもの）
 #   2. ブラウザに見せるフォルダを public/ にする
 #   3. 待ち受けるポートを、環境変数 PORT に合わせる
-FROM php:8.3-apache
+FROM php:8.3-apach
 
 # 1. Supabase（PostgreSQL）につなぐための拡張。前期に php.ini で ;extension=pdo_pgsql の ; を外したことにあたる
 RUN apt-get update \
