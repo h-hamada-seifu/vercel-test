@@ -1,0 +1,26 @@
+# 第13回 演習②・演習⑥の模範（教員用。学生には、間に合わない場合だけ見せる）
+# portfolio-app の .github/workflows/ci.yml に置く。
+# push されるたびに、GitHub のコンピューターが下の2つの仕事（job）を動かす。
+
+name: CI
+
+# いつ動かすか：どのブランチに push しても動く（PR にも結果が出る）
+on: push
+
+jobs:
+  # 仕事1：PHP の書き間違い（構文エラー）が無いかを確かめる（演習②）
+  php-lint:
+    # 本番の箱（php:8.3-apache）と同じ PHP 8.3 が入っている Ubuntu を使う
+    # ubuntu-latest は 2026年11月から Ubuntu 26.04（PHP 8.5）になったので使わない
+    runs-on: ubuntu-24.04
+    steps:
+      - name: リポジトリの中身を取ってくる
+        uses: actions/checkout@v7
+
+      - name: PHP の版を確かめる
+        run: php -v
+
+      - name: PHP の書き間違いを確かめる
+        # .php のファイルを全部探して、1つずつ php -l にかける。1つでも失敗したら赤になる
+        run: find . -name "*.php" | xargs -n1 php -l
+
