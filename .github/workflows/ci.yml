@@ -24,3 +24,14 @@ jobs:
         # .php のファイルを全部探して、1つずつ php -l にかける。1つでも失敗したら赤になる
         run: find . -name "*.php" | xargs -n1 php -l
 
+  docker-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: リポジトリの中身を取ってくる
+        uses: actions/checkout@v7
+
+      - name: 箱を作れるか確かめる
+        # このリポジトリの Dockerfile は Dockerfile.vercel という名前なので、-f で指定する
+        run: docker build -f Dockerfile.vercel -t portfolio-app .
+
+
